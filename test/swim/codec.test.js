@@ -4,11 +4,11 @@
   a fork of https://github.com/mrhooray/swim-js.
   MIT License, Copyright (c) 2015-2018 Rui Hu and other contributors.
   See lib/swim/LICENSE.
-  Local changes: moved from tape to node:test and node:assert. The test of
-  a member record as mesh builds it is in test/mesh.test.js.
+  Local changes: moved from tape to node:test and node:assert/strict. The
+  test of a member record as mesh builds it is in test/mesh.test.js.
 */
 'use strict';
-var assert = require('node:assert');
+var assert = require('node:assert/strict');
 var test = require('node:test');
 
 var Codec = require('../../lib/swim/codec');

@@ -2,7 +2,7 @@
 
 'use strict'
 
-var Assert = require('node:assert')
+var Assert = require('node:assert/strict')
 var { afterEach, describe, test } = require('node:test')
 
 var Seneca = require('seneca')
@@ -338,7 +338,8 @@ describe('#mesh', function () {
         },
       })
     )
-    Assert.equal(err, null)
+    // No error: load returns the argument of the ready callback, undefined.
+    Assert.equal(err, undefined)
   })
 
   test('base', { timeout: 5555 * tmx }, function (t, done) {

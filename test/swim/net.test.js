@@ -4,13 +4,13 @@
   a fork of https://github.com/mrhooray/swim-js.
   MIT License, Copyright (c) 2015-2018 Rui Hu and other contributors.
   See lib/swim/LICENSE.
-  Local changes: moved from tape to node:test and node:assert; the async
-  module is replaced by small helpers; the batched messages test compares
-  the received values (the original sum() returned nothing); a test checks
-  that close() releases the socket.
+  Local changes: moved from tape to node:test and node:assert/strict; the
+  async module is replaced by small helpers; the batched messages test
+  compares the received values (the original sum() returned nothing); a
+  test checks that close() releases the socket.
 */
 'use strict';
-var assert = require('node:assert');
+var assert = require('node:assert/strict');
 var test = require('node:test');
 
 var Codec = require('../../lib/swim/codec');

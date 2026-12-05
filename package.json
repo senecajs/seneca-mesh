@@ -14,7 +14,7 @@
     "Mihai Dima (https://github.com/mihaidma)"
   ],
   "scripts": {
-    "test": "node --test --test-concurrency=1 --test-force-exit --experimental-test-coverage --test-coverage-include=mesh.js --test-coverage-include=\"lib/**\" --test-coverage-exclude=\"test/**\" --test-coverage-lines=80 \"test/**/*.test.js\"",
+    "test": "node --test --test-concurrency=1 --experimental-test-coverage --test-coverage-include=mesh.js --test-coverage-include=\"lib/**\" --test-coverage-exclude=\"test/**\" --test-coverage-lines=80 \"test/**/*.test.js\"",
     "prettier": "prettier --write --no-semi --single-quote *.js lib/*.js test/*.js",
     "clean": "rm -rf node_modules package-lock.json yarn.lock",
     "reset": "npm run clean && npm i && npm test"

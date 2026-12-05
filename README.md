@@ -266,7 +266,9 @@ The [Senecajs org][] encourages open participation. If you feel you can help in 
 npm test
 ```
 
-The tests open UDP and TCP ports on 127.0.0.1: random ports, and the
+The tests run on the Node.js test runner (`node:test`) with
+`node:assert/strict`, on Node.js 24 or later (`.nvmrc` selects 24). The
+tests open UDP and TCP ports on 127.0.0.1: random ports, and the
 fixed UDP ports 39999, 39901, 39931, 44444, 39000 and 39001. Set
 `TIMEOUT_MULTIPLIER` (for example to 2) on a slow machine. The test of the
 default discovery broadcasts to the network (UDP to 255.255.255.255:12345),

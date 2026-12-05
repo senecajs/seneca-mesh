@@ -48,6 +48,13 @@
   `seneca-consul-registry`, which has no Seneca 4 release yet. The color
   examples use the `color` 3 API (`hex()`, `rgb().string()`), and `color`
   stays a development dependency for them.
+* The tests use `node:assert/strict` instead of the loose `node:assert`.
+  The `options` test expects `undefined`, the exact value that a load
+  without an error returns, where the loose check took it as `null`. The
+  67 tests are the same: 66 pass, and the multicast test skips unless
+  `SENECA_MESH_TEST_MULTICAST` is set. `npm test` no longer passes
+  `--test-force-exit`: the test processes exit by themselves. The
+  repository has an `.nvmrc` that selects Node.js 24.
 
 ## 1.5.0 2020-05-15
 

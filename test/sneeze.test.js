@@ -3,16 +3,16 @@
   commit 2dc3f49db92eaafaa1175b4deebdd3dd2a704a5f, tag v3.0.0,
   test/sneeze.test.js). MIT License, Copyright (c) 2016 Richard Rodger;
   see lib/sneeze.LICENSE.
-  Local changes: moved from lab and code to node:test and node:assert; the
-  monitor test is removed with the monitor, and its check of the v option
-  is kept as options-v; the edges test checks the plain option defaults
-  and leaves its orphan node; the leave and tag tests wait for the
-  membership outcome instead of a fixed time; every node leaves after its
-  test.
+  Local changes: moved from lab and code to node:test and
+  node:assert/strict; the monitor test is removed with the monitor, and
+  its check of the v option is kept as options-v; the edges test checks
+  the plain option defaults and leaves its orphan node; the leave and tag
+  tests wait for the membership outcome instead of a fixed time; every
+  node leaves after its test.
 */
 'use strict'
 
-var Assert = require('node:assert')
+var Assert = require('node:assert/strict')
 var { afterEach, describe, test } = require('node:test')
 
 var _ = require('lodash')

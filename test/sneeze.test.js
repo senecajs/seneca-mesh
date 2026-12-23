@@ -329,24 +329,24 @@ describe('sneeze', function () {
         nB.join({ name: 'nB' })
 
         wait_ready([nB], function () {
-          Assert.equal(3 <= _.keys(b0.members()).length, true)
+          wait_members(b0, 3, function () {
+            b0.leave()
 
-          b0.leave()
+            setTimeout(function () {
+              nC.join({ name: 'nC' })
 
-          setTimeout(function () {
-            nC.join({ name: 'nC' })
+              wait_ready([nC], function () {
+                wait_members(nA, 3, function () {
+                  b1.leave()
+                  nA.leave()
+                  nB.leave()
+                  nC.leave()
 
-            wait_ready([nC], function () {
-              Assert.equal(3 <= _.keys(nA.members()).length, true)
-
-              b1.leave()
-              nA.leave()
-              nB.leave()
-              nC.leave()
-
-              done()
-            })
-          }, 666 * tmx)
+                  done()
+                })
+              })
+            }, 666 * tmx)
+          })
         })
       })
     })
@@ -411,6 +411,25 @@ function wait_ready(nodes, done) {
       if (0 === count) setTimeout(done, 333 * tmx)
     })
   }
+}
+
+// News of a member travels by gossip, so a node may learn of it some rounds
+// after that member is ready. Continue once the node knows `count` members,
+// and fail if it does not in time.
+function wait_members(node, count, done) {
+  var end = Date.now() + 2222 * tmx
+
+  function check() {
+    var known = _.keys(node.members()).length
+    if (known < count && Date.now() < end) {
+      return setTimeout(check, 33)
+    }
+
+    Assert.equal(count <= known, true)
+    done()
+  }
+
+  check()
 }
 
 // The callback of a test may be called more than once (for example by

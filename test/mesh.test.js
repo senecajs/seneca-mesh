@@ -138,7 +138,7 @@ describe('#mesh', function () {
         x: 1,
       }),
       {
-        id: 'pin:a:1,x:1~i0',
+        id: 'pin:"a:1",x:1~i0',
         pin: 'a:1',
         x: 1,
       }
@@ -150,7 +150,7 @@ describe('#mesh', function () {
         x: 1,
       }),
       {
-        id: 'pin:a:1,x:1~i0',
+        id: 'pin:"a:1",x:1~i0',
         pin: 'a:1',
         x: 1,
       }

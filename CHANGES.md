@@ -55,6 +55,11 @@
   `SENECA_MESH_TEST_MULTICAST` is set. `npm test` no longer passes
   `--test-force-exit`: the test processes exit by themselves. The
   repository has an `.nvmrc` that selects Node.js 24.
+* Known security advisories: `npm audit` reports `ip` (high, through `rif`)
+  and `uuid` (moderate, through `node-discover`). Neither package has a
+  version that brings a fixed one. Mesh does not use the faulty functions:
+  `rif` only checks the format of an address with `ip`, and `node-discover`
+  only makes version 4 ids with `uuid`. A later release will replace both.
 
 ## 1.5.0 2020-05-15
 
